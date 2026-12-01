@@ -24,7 +24,7 @@ pipeline {
         
     }
 
-    environment {
+    environment { 
         SLACK_CHANNEL  = '#all-general'
         DOCKER_IMAGE   = 'pw-framework'
     }

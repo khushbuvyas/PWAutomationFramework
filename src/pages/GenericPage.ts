@@ -88,6 +88,8 @@ export class GenericPage {
             fullPage: true,
             path: `reports/screenshot/${name}.png`
         });
+
+        
     }
 
 }

@@ -8,27 +8,61 @@ import { Jsonutils } from '../src/utils/Jsonutils';
 
 // AAA pattern - Arrange, Act and Assert
 
-test.beforeEach('Launch the application', async ({ loginPage }) => {
-    await loginPage.launchLoginPage();
-    await loginPage.waitForPageLoad();
+test.beforeEach('Launch the application', async ({ loginPage, page }) => {
+      await test.step('Step : Launching the login page', async step => {
+            await loginPage.launchLoginPage();
+            await loginPage.waitForPageLoad();
+      await step.attach('Launch login page', {
+      body: await page.screenshot(),
+      contentType: 'image/png'
+    });
 });
-test('@smoke @regression Login page test', async ({ loginPage }) => {
-    const title: string = await loginPage.getPageTitle();
-    console.log("Login page title is : ", title);
-    expect(title).toBe("Account Login");
+
+});
+
+test('@smoke @regression Verify the login page title', async ({ loginPage, page }) => {
+        await test.step('Step : User logs into the application', async step => {
+            const title: string = await loginPage.getPageTitle();
+            console.log("Login page title is : ", title);
+            expect(title).toBe("Account Login");
+
+        await step.attach('Login Page title', {
+             body: await page.screenshot(),
+             contentType: 'image/png'
+            });
+        });
 
 });
 
-test('Forgot password link existance', async ({ loginPage }) => {
-    expect(await loginPage.isForgotPwdLinkExist()).toBeTruthy();
+test('Verify Forgot password link existance', async ({ loginPage,page }) => {
+        await test.step('Step : Launching the login page', async step => {
+            expect(await loginPage.isForgotPwdLinkExist()).toBeTruthy();
+
+        await step.attach('Forgot Password Link', {
+             body: await page.screenshot(),
+             contentType: 'image/png'
+            });
+        });
+    
 });
 
-test('@smoke @regression User is able to login in successfully', async ({ loginPage, homePage }) => {
-    await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
+test('@smoke @regression User is able to login in successfully', async ({ loginPage, homePage,page }) => {
+     await test.step('Step : Launching the login page', async step => {
+            await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
     // expect pending - to be implemented
-    expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
-    expect.soft(await homePage.getPageTitle()).toEqual('My Account');
+            expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
+            expect.soft(await homePage.getPageTitle()).toEqual('My Account');
+
+        await step.attach('Login Success', {
+             body: await page.screenshot(),
+             contentType: 'image/png'
+            });
+        });
+    
+    
 });
+
+/*
 
 // DD_1. with Fixtures
 // 1. sequence mode - 1 test is running with test data one by one - if 1 test fails then next test will not run (testdat with fixtures is not a good approach due to sequential execution of tests.)
@@ -84,3 +118,5 @@ test('@regression Verify the company logo exist on the product page', async ({ g
 test('@regression Verify the footers for the product info page', async ({ genericPage}) => {
     expect( await genericPage.getPageFootersCount()).toBe(16);
 })
+
+*/

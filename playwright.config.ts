@@ -24,6 +24,8 @@ export default defineConfig({
     ["allure-playwright", {
       outputFolder: "allure-results",
       suiteTitle: true,
+      detail: false,
+      reportMatchers: false
     }],
   ],
 

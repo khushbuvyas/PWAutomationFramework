@@ -9,9 +9,10 @@ test.beforeEach(async ({ loginPage }) => {
     await loginPage.launchLoginPage();
     await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
     await loginPage.waitForPageLoad();
+
 })
 
-test('Verify product image count ', async ({ homePage, searchResultPage, productInfoPage }) => {
+test('@smoke Verify product image count ', async ({ homePage, searchResultPage, productInfoPage }) => {
 
     await homePage.doSearch('macbook');
     await searchResultPage.selectProduct('MacBook Pro');
@@ -85,6 +86,14 @@ test('Add product to shopping cart and verify success msg', async ({ homePage, s
     await productInfoPage.addProducttoCart(3);
     expect(await productInfoPage.getSuccessMsg()).toContain('Success: You have added');
 
+})
+
+test.afterEach('screenshot for this test', async ({genericPage}, testInfo) => {
+   let screenshot= await genericPage.takeScreenshot(testInfo.title);
+     await test.info().attach('register page', {
+        body: screenshot,
+        contentType: 'image/png'
+    });
 })
 
 
