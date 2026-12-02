@@ -276,7 +276,7 @@ jobs:
           echo "========================================="
           echo "  Running SANITY @smoke on STAGE"
           echo "========================================="
-          npx playwright test --project=chromium --grep @regression
+          npx playwright test --project=chromium --grep @smoke
         env:
           ENV: uat
           SIT_URL: ${{ secrets.SIT_URL }}

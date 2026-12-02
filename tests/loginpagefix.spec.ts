@@ -21,7 +21,7 @@ test.beforeEach('Launch the application', async ({ loginPage, page }) => {
 });
 
 test('@smoke @regression Verify the login page title', async ({ loginPage, page }) => {
-        await test.step('Step : User logs into the application', async step => {
+        await test.step('Step : User Verifying the login page title', async step => {
             const title: string = await loginPage.getPageTitle();
             console.log("Login page title is : ", title);
             expect(title).toBe("Account Login");
@@ -35,7 +35,7 @@ test('@smoke @regression Verify the login page title', async ({ loginPage, page 
 });
 
 test('Verify Forgot password link existance', async ({ loginPage,page }) => {
-        await test.step('Step : Launching the login page', async step => {
+        await test.step('Step : Verifying Forgot Password link', async step => {
             expect(await loginPage.isForgotPwdLinkExist()).toBeTruthy();
 
         await step.attach('Forgot Password Link', {
@@ -47,7 +47,7 @@ test('Verify Forgot password link existance', async ({ loginPage,page }) => {
 });
 
 test('@smoke @regression User is able to login in successfully', async ({ loginPage, homePage,page }) => {
-     await test.step('Step : Launching the login page', async step => {
+     await test.step('Step : User is login in the application', async step => {
             await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
     // expect pending - to be implemented
             expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
